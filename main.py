@@ -21,6 +21,7 @@ def main():
             pygame.display.flip()
             player.update(dt)
             dt = pygame.time.Clock().tick(60) / 1000
+            
 
 
 if __name__ == "__main__":
