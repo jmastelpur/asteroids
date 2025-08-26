@@ -26,5 +26,3 @@ class Asteroid(CircleShape):
             asteroid2.velocity = self.velocity.rotate(-random_angle)
             asteroid2.velocity *= 1.2
             asteroid2.add(*Asteroid.containers)
-
-        pass
