@@ -5,6 +5,7 @@ from circleshape import *
 from asteroid import *
 from asteroidfield import *
 import sys
+from shot import Shot
 
 
 def main():
@@ -18,6 +19,7 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+     
 
     Player.containers = (updatable, drawable)
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
@@ -25,6 +27,8 @@ def main():
     Asteroid.containers = (asteroids, updatable, drawable)
     AsteroidField.containers = (updatable,)
     asteroid_field = AsteroidField()
+
+    Shot.containers = (updatable, drawable)
 
     while True:
         for event in pygame.event.get():
