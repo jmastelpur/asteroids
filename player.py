@@ -1,7 +1,7 @@
 import pygame
 from constants import *
 from circleshape import CircleShape
-from shot import Shot
+from shot import Shot, Laser
 
 class Player(CircleShape):
     def __init__(self, x, y):
@@ -39,7 +39,8 @@ class Player(CircleShape):
                 self.spawn_timer += dt
             else:
                 self.spawn_timer -= dt
-
+        if keys[pygame.K_q]:
+            self.laser(dt)
 
     def move(self, dt):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
@@ -50,3 +51,9 @@ class Player(CircleShape):
         bullet.velocity = pygame.Vector2(0, 1)
         bullet.velocity = bullet.velocity.rotate(self.rotation)
         bullet.velocity *= PLAYER_SHOT_SPEED
+
+    def laser(self, dt):
+        laser = Laser(self.position.x, self.position.y, SHOT_RADIUS)
+        laser.velocity = pygame.Vector2(0, 1)
+        laser.velocity = laser.velocity.rotate(self.rotation)
+        laser.velocity *= PLAYER_SHOT_SPEED
