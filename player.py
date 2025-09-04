@@ -9,6 +9,8 @@ class Player(CircleShape):
         self.player_radius = PLAYER_RADIUS
         self.rotation = 0
         self.spawn_timer = 0
+        self.bullet_ammo = 50
+        self.laser_ammo = 10
 
     # in the player class
     def triangle(self):
@@ -34,13 +36,16 @@ class Player(CircleShape):
         if keys[pygame.K_s]:
             self.move(-dt)
         if keys[pygame.K_SPACE]:
-            if self.spawn_timer <= PLAYER_SHOOT_COOLDOWN:
+            if self.spawn_timer <= PLAYER_SHOOT_COOLDOWN and self.bullet_ammo > 0:
                 self.shoot(dt)
                 self.spawn_timer += dt
+                self.bullet_ammo -= 1
             else:
                 self.spawn_timer -= dt
         if keys[pygame.K_q]:
-            self.laser(dt)
+            if self.laser_ammo > 0:
+                self.laser(dt)
+                self.laser_ammo -= 1
 
     def move(self, dt):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)

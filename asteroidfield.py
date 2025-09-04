@@ -2,7 +2,7 @@ import pygame
 import random
 from asteroid import Asteroid
 from constants import *
-
+from ammobox import BulletAmmoBox, LaserAmmoBox
 
 class AsteroidField(pygame.sprite.Sprite):
     edges = [
@@ -35,6 +35,10 @@ class AsteroidField(pygame.sprite.Sprite):
     def spawn(self, radius, position, velocity):
         asteroid = Asteroid(position.x, position.y, radius)
         asteroid.velocity = velocity
+        bullet_ammo = BulletAmmoBox(position.x, position.y, 10)
+        bullet_ammo.velocity = velocity
+        laser_ammo = LaserAmmoBox(position.x, position.y, 5)
+        laser_ammo.velocity = velocity
 
     def update(self, dt):
         self.spawn_timer += dt

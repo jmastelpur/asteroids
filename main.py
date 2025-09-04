@@ -6,6 +6,7 @@ from asteroid import Asteroid
 from asteroidfield import AsteroidField
 import sys
 from shot import Shot, Laser
+from ammobox import BulletAmmoBox, LaserAmmoBox
 
 def main():
     print("Starting Asteroids!")
@@ -20,6 +21,7 @@ def main():
     asteroids = pygame.sprite.Group()
     bullets = pygame.sprite.Group()
     lasers = pygame.sprite.Group()
+    ammo_boxes = pygame.sprite.Group()
 
     Player.containers = (updatable, drawable)
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
@@ -30,6 +32,9 @@ def main():
 
     Shot.containers = (bullets, updatable, drawable)
     Laser.containers = (lasers, updatable, drawable)
+
+    BulletAmmoBox.containers = (ammo_boxes, updatable, drawable)
+    LaserAmmoBox.containers = (ammo_boxes, updatable, drawable)
 
     while True:
         for event in pygame.event.get():
@@ -51,7 +56,10 @@ def main():
             for laser in lasers:
                 if asteroid.collides_with(laser):
                     asteroid.kill()
-                    laser.kill()
+
+        for ammo_box in ammo_boxes:
+            if ammo_box.collides_with(player):
+                ammo_box.collect(player)
 
         screen.fill(color="black")
         for obj in drawable:
